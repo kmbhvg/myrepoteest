@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yoga Flow - Trainings App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Yoga Flow</h1>
+        <p class="subtitle">Dein persoenliches Yoga-Training</p>
+    </header>
+
+    <main>
+        <section id="home" class="screen active">
+            <div class="card-grid">
+                <div class="card" onclick="startSession('morgen')">
+                    <div class="card-icon">&#x1F305;</div>
+                    <h3>Morgen-Routine</h3>
+                    <p>15 Min &middot; Sanft</p>
+                </div>
+                <div class="card" onclick="startSession('kraft')">
+                    <div class="card-icon">&#x1F4AA;</div>
+                    <h3>Kraft &amp; Balance</h3>
+                    <p>25 Min &middot; Mittel</p>
+                </div>
+                <div class="card" onclick="startSession('flex')">
+                    <div class="card-icon">&#x1F9D8;</div>
+                    <h3>Flexibilitaet</h3>
+                    <p>20 Min &middot; Sanft</p>
+                </div>
+                <div class="card" onclick="startSession('abend')">
+                    <div class="card-icon">&#x1F319;</div>
+                    <h3>Abend-Entspannung</h3>
+                    <p>10 Min &middot; Ruhig</p>
+                </div>
+            </div>
+
+            <div class="stats">
+                <h2>Dein Fortschritt</h2>
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <span id="totalSessions">0</span>
+                        <label>Sessions</label>
+                    </div>
+                    <div class="stat-box">
+                        <span id="totalMinutes">0</span>
+                        <label>Minuten</label>
+                    </div>
+                    <div class="stat-box">
+                        <span id="streak">0</span>
+                        <label>Tage-Streak</label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="session" class="screen">
+            <div class="session-header">
+                <button class="btn-back" onclick="endSession()">&#x2190; Zurueck</button>
+                <span id="sessionTitle"></span>
+            </div>
+
+            <div class="pose-display">
+                <div class="pose-figure" id="poseFigure"></div>
+                <h2 id="poseName">Bereit?</h2>
+                <p id="poseDescription"></p>
+            </div>
+
+            <div class="timer-ring">
+                <svg viewBox="0 0 120 120">
+                    <circle class="timer-bg" cx="60" cy="60" r="54"/>
+                    <circle class="timer-progress" id="timerProgress" cx="60" cy="60" r="54"/>
+                </svg>
+                <span class="timer-text" id="timerText">00:00</span>
+            </div>
+
+            <div class="session-controls">
+                <button class="btn-control" id="btnPrev" onclick="prevPose()">&#x23EE;</button>
+                <button class="btn-control btn-play" id="btnPlay" onclick="toggleTimer()">&#x25B6;</button>
+                <button class="btn-control" id="btnNext" onclick="nextPose()">&#x23ED;</button>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-text" id="progressText">Pose 0 / 0</p>
+        </section>
+
+        <section id="complete" class="screen">
+            <div class="complete-content">
+                <div class="complete-icon">&#x2728;</div>
+                <h2>Namaste!</h2>
+                <p>Training abgeschlossen</p>
+                <div class="complete-stats">
+                    <span id="completeDuration">0</span> Minuten
+                </div>
+                <button class="btn-primary" onclick="showHome()">Zurueck zur Uebersicht</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
